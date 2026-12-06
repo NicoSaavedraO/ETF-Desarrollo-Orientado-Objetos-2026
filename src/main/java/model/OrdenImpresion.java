@@ -5,9 +5,10 @@ public abstract class OrdenImpresion implements Resumible {
     private String descripcion;
     private int cantidadCopias;
     private String estado;
-    private String referenciaAlCliente;
+    private Cliente cliente;
 
-    public OrdenImpresion(String codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente) {
+
+    public OrdenImpresion(String codigo, String descripcion, int cantidadCopias, String estado, Cliente cliente) {
         if(codigo != null && codigo.matches("IMP-\\d{4}")){
             this.codigo = codigo;
         }else{
@@ -16,7 +17,7 @@ public abstract class OrdenImpresion implements Resumible {
         this.setDescripcion(descripcion);
         this.setCantidadCopias(cantidadCopias);
         this.estado = "Pendiente";
-        this.setReferenciaAlCliente(referenciaAlCliente);
+        this.setCliente(cliente);
 
     }
 
@@ -25,7 +26,7 @@ public abstract class OrdenImpresion implements Resumible {
         this.descripcion = null;
         this.cantidadCopias = 0;
         this.estado = "Pendiente";
-        this.referenciaAlCliente = null;
+        this.cliente = null;
     }
 
     public String getCodigo() {
@@ -74,17 +75,18 @@ public abstract class OrdenImpresion implements Resumible {
         }
     }
 
-    public String getReferenciaAlCliente() {
-        return referenciaAlCliente;
+    public Cliente getCliente() {
+        return cliente;
     }
 
-    public void setReferenciaAlCliente(String referenciaAlCliente) {
-        if(referenciaAlCliente == null || referenciaAlCliente.isBlank()){
+    public void setCliente(Cliente cliente) {
+        if(cliente == null){
             throw new IllegalArgumentException("La referencia al cliente no puede estar vacía.");
         }else{
-            this.referenciaAlCliente = referenciaAlCliente;
+            this.cliente = cliente;
         }
     }
+
 
     public abstract int calcularValor();
 

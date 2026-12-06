@@ -7,8 +7,8 @@ public class Documento extends OrdenImpresion{
     private int TARIFACOLOR = 150;
 
 
-    public Documento(String codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente, int numeroPaginas, String modalidad) {
-        super(codigo, descripcion, cantidadCopias, estado, referenciaAlCliente);
+    public Documento(String codigo, String descripcion, int cantidadCopias, String estado, Cliente cliente, int numeroPaginas, String modalidad) {
+        super(codigo, descripcion, cantidadCopias, estado, cliente);
         this.setNumeroPaginas(numeroPaginas);
         this.setModalidad(modalidad);
     }
@@ -60,6 +60,20 @@ public class Documento extends OrdenImpresion{
 
     @Override
     public String obtenerResumen() {
-        return "";
+        int tarifaModalidad = 0;
+        if("Blanco y negro".equalsIgnoreCase(this.getModalidad())){
+            tarifaModalidad = TARIFABYN;
+        }else if("Color".equalsIgnoreCase(this.getModalidad())){
+            tarifaModalidad = TARIFACOLOR;
+        }
+        return "Documento\n" +
+                "Código: "+this.getCodigo()+"\n"+
+                "Descripción: "+this.getDescripcion()+"\n"+
+                "Número de páginas: "+this.getNumeroPaginas()+"\n"+
+                "Modalidad: "+this.getModalidad()+"\n"+
+                "Tarifa modalidad: "+"$"+tarifaModalidad+"\n"+
+                "Copias: "+this.getCantidadCopias()+"\n"+
+                "Estado: "+this.getEstado()+"\n"+
+                "Total: "+"$"+this.calcularValor();
     }
 }

@@ -8,8 +8,8 @@ public class Afiche extends OrdenImpresion{
     private int TARIFAMATE = 0;
     private int TARIFABRILLANTE = 500;
 
-    public Afiche(String codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente, String tamano, String acabado) {
-        super(codigo, descripcion, cantidadCopias, estado, referenciaAlCliente);
+    public Afiche(String codigo, String descripcion, int cantidadCopias, String estado, Cliente cliente, String tamano, String acabado) {
+        super(codigo, descripcion, cantidadCopias, estado, cliente);
         this.setTamano(tamano);
         this.setAcabado(acabado);
     }
@@ -78,8 +78,31 @@ public class Afiche extends OrdenImpresion{
     }
 
 
+
     @Override
     public String obtenerResumen() {
-        return "";
+        int tarifaTamano = 0;
+        if("A3".equalsIgnoreCase(this.getTamano())){
+            tarifaTamano = TARIFAA3;
+        }else if("A2".equalsIgnoreCase(this.getTamano())){
+            tarifaTamano = TARIFAA2;
+        }
+        int tarifaAcabado = 0;
+        if("Mate".equalsIgnoreCase(this.getAcabado())){
+            tarifaAcabado = TARIFAMATE;
+        }else if("Brillante".equalsIgnoreCase(this.getAcabado())){
+            tarifaAcabado = TARIFABRILLANTE;
+        }
+        return  "Afiche\n" +
+                "Código: "+this.getCodigo()+"\n"+
+                "Descripción: "+this.getDescripcion()+"\n"+
+                "Tamaño: "+this.getTamano()+"\n"+
+                "Tarifa por tamaño: "+"$"+tarifaTamano+"\n"+
+                "Acabado:"+this.getAcabado()+"\n"+
+                "Tarifa por acabado: "+"$"+tarifaAcabado+"\n"+
+                "Copias: "+this.getCantidadCopias()+"\n"+
+                "Estado: "+this.getEstado()+"\n"+
+                "Total: "+"$"+this.calcularValor()
+                ;
     }
 }
