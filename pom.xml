@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>cl.duoc</groupId>
-    <artifactId>sonrisasana</artifactId>
+    <artifactId>EcoPrint</artifactId>
     <version>1.0</version>
-    <name>SonrisaSana</name>
+    <name>EcoPrint</name>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
