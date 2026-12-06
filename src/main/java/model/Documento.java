@@ -21,13 +21,14 @@ public class Documento extends OrdenImpresion{
 
     @Override
     public int calcularValor() {
-        if(this.getModalidad() == "Blanco y negro"){
+        if(this.getModalidad().equalsIgnoreCase("Blanco y negro")){
             return this.getNumeroPaginas() * this.getCantidadCopias() * TARIFABYN;
-        }if(this.getModalidad() == "Color"){
+        }if(this.getModalidad().equalsIgnoreCase("Color")){
             return this.getNumeroPaginas() * this.getCantidadCopias() * TARIFACOLOR;
         }else{
             System.out.println("La modalidad de ser <Blanco y negro> o <Color>");
-        };
+            return 0;
+        }
     }
 
     public int getNumeroPaginas() {
