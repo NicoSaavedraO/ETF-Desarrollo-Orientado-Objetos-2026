@@ -8,10 +8,10 @@ public class Afiche extends OrdenImpresion{
     private int TARIFAMATE = 0;
     private int TARIFABRILLANTE = 500;
 
-    public Afiche(int codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente, String tamano, String acabado) {
+    public Afiche(String codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente, String tamano, String acabado) {
         super(codigo, descripcion, cantidadCopias, estado, referenciaAlCliente);
-        this.tamano = tamano;
-        this.acabado = acabado;
+        this.setTamano(tamano);
+        this.setAcabado(acabado);
     }
 
     public Afiche() {
@@ -25,7 +25,13 @@ public class Afiche extends OrdenImpresion{
     }
 
     public void setTamano(String tamano) {
-        this.tamano = tamano;
+
+        if(tamano != null && (tamano.equalsIgnoreCase("A3") ||
+                tamano.equalsIgnoreCase("A2"))){
+            this.tamano = tamano;
+        }else{
+            throw new IllegalArgumentException("El tamaño solo puede ser A3 o A2");
+        }
     }
 
     public String getAcabado() {
@@ -33,27 +39,32 @@ public class Afiche extends OrdenImpresion{
     }
 
     public void setAcabado(String acabado) {
-        this.acabado = acabado;
+        if(acabado != null && (acabado.equalsIgnoreCase("Mate") ||
+                acabado.equalsIgnoreCase("Brillante"))){
+            this.acabado = acabado;
+        }else{
+            throw new IllegalArgumentException("EL acabo debe ser <mate> o <brillante>");
+        }
     }
 
     @Override
     public int calcularValor() {
-        if (this.getTamano().equalsIgnoreCase("A3")) {
-            if (this.getAcabado().equalsIgnoreCase("Mate")) {
+        if ("A3".equalsIgnoreCase(this.getTamano())) {
+            if ("Mate".equalsIgnoreCase(this.getAcabado())) {
                 return this.getCantidadCopias() * (this.TARIFAA3 + this.TARIFAMATE);
             }
-            if (this.getAcabado().equalsIgnoreCase("Brillante")) {
+            if ("Brillante".equalsIgnoreCase(this.getAcabado())) {
                 return this.getCantidadCopias() * (this.TARIFAA3 + this.TARIFABRILLANTE);
             } else {
                 System.out.println("El acabado debe ser <Mate> o <Brillante>");
                 return 0;
             }
         }
-        if (this.getTamano().equalsIgnoreCase("A2")) {
-            if (this.getAcabado().equalsIgnoreCase("Mate")) {
+        if ("A2".equalsIgnoreCase(this.getTamano())) {
+            if ("Mate".equalsIgnoreCase(this.getAcabado())) {
                 return this.getCantidadCopias() * (this.TARIFAA2 + this.TARIFAMATE);
             }
-            if (this.getAcabado().equalsIgnoreCase("Brillante")) {
+            if ("Brillante".equalsIgnoreCase(this.getAcabado())) {
                 return this.getCantidadCopias() * (this.TARIFAA2 + this.TARIFABRILLANTE);
             } else {
                 System.out.println("El acabado debe ser <Mate> o <Brillante>");
@@ -64,5 +75,11 @@ public class Afiche extends OrdenImpresion{
             return 0;
         }
 
+    }
+
+
+    @Override
+    public String obtenerResumen() {
+        return "";
     }
 }

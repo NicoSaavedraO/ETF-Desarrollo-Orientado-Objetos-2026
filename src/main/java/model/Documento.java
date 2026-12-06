@@ -7,10 +7,10 @@ public class Documento extends OrdenImpresion{
     private int TARIFACOLOR = 150;
 
 
-    public Documento(int codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente, int numeroPaginas, String modalidad) {
+    public Documento(String codigo, String descripcion, int cantidadCopias, String estado, String referenciaAlCliente, int numeroPaginas, String modalidad) {
         super(codigo, descripcion, cantidadCopias, estado, referenciaAlCliente);
-        this.numeroPaginas = numeroPaginas;
-        this.modalidad = modalidad;
+        this.setNumeroPaginas(numeroPaginas);
+        this.setModalidad(modalidad);
     }
 
     public Documento() {
@@ -21,9 +21,9 @@ public class Documento extends OrdenImpresion{
 
     @Override
     public int calcularValor() {
-        if(this.getModalidad().equalsIgnoreCase("Blanco y negro")){
+        if("Blanco y negro".equalsIgnoreCase(this.getModalidad())){
             return this.getNumeroPaginas() * this.getCantidadCopias() * TARIFABYN;
-        }if(this.getModalidad().equalsIgnoreCase("Color")){
+        }if("Color".equalsIgnoreCase(this.getModalidad())){
             return this.getNumeroPaginas() * this.getCantidadCopias() * TARIFACOLOR;
         }else{
             System.out.println("La modalidad de ser <Blanco y negro> o <Color>");
@@ -31,12 +31,17 @@ public class Documento extends OrdenImpresion{
         }
     }
 
+
     public int getNumeroPaginas() {
         return numeroPaginas;
     }
 
     public void setNumeroPaginas(int numeroPaginas) {
-        this.numeroPaginas = numeroPaginas;
+        if(numeroPaginas >= 1 && numeroPaginas <=500){
+            this.numeroPaginas = numeroPaginas;
+        }else{
+            throw new IllegalArgumentException("El número de páginas debe estar entre 1 y 500.");
+        }
     }
 
     public String getModalidad() {
@@ -44,6 +49,17 @@ public class Documento extends OrdenImpresion{
     }
 
     public void setModalidad(String modalidad) {
-        this.modalidad = modalidad;
+        if(modalidad != null && (modalidad.equalsIgnoreCase("Blanco y negro") ||
+                modalidad.equalsIgnoreCase("Color"))){
+            this.modalidad = modalidad;
+        }else{
+            throw new IllegalArgumentException("La modalidad solo " +
+                    "puede ser <Blanco y negro> o <Color>");
+        }
+    }
+
+    @Override
+    public String obtenerResumen() {
+        return "";
     }
 }
