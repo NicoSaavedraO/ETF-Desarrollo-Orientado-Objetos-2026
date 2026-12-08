@@ -1,14 +1,14 @@
 package dao;
 
-import java.sql.SQLException;
+import model.OrdenImpresion;
 import java.util.List;
 import java.util.Optional;
 
 public interface OrdenImpresionDAO {
-    boolean insertar(OdenImpresionDaoJava orden) throws SQLException;
-    boolean actualizar(OdenImpresionDaoJava orden) throws SQLException;
-    boolean eliminar(String codigo) throws SQLException;
-    Optional<OdenImpresionDaoJava> buscarPorCodigo(String codigo) throws SQLException;
-    List<OdenImpresionDaoJava> listarTodas() throws SQLException;
-    boolean existeCodigo(String codigo) throws SQLException;
+    void guardar(OrdenImpresion orden) throws PersistenciaException;
+    void actualizar(OrdenImpresion orden) throws PersistenciaException;
+    void eliminar(String codigo) throws PersistenciaException;
+    Optional<OrdenImpresion> buscarPorCodigo(String codigo) throws PersistenciaException;
+    List<OrdenImpresion> listarTodas() throws PersistenciaException;
+    boolean existeCodigo(String codigo) throws PersistenciaException;
 }

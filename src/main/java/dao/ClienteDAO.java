@@ -1,12 +1,12 @@
 package dao;
 
-import java.sql.SQLException;
+import model.Cliente;
 import java.util.List;
 import java.util.Optional;
 
 public interface ClienteDAO {
-    boolean insertar(ClienteDaoJava cliente) throws SQLException;
-    Optional<ClienteDaoJava> buscarPorCodigo(String codigo) throws SQLException;
-    List<ClienteDaoJava> listarTodos() throws SQLException;
-    boolean existeCodigo(String codigo) throws SQLException;
+    void guardar(Cliente cliente) throws PersistenciaException;
+    Optional<Cliente> buscarPorCodigo(String codigo) throws PersistenciaException;
+    List<Cliente> listarTodos() throws PersistenciaException;
+    boolean existeCodigo(String codigo) throws PersistenciaException;
 }
