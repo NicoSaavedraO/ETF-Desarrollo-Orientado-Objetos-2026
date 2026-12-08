@@ -1,0 +1,111 @@
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F4F6F8;
+}
+
+.encabezado-verde {
+    -fx-background-color: #2E7D32;
+}
+
+.titulo-principal {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.subtitulo-principal {
+    -fx-font-size: 13px;
+    -fx-text-fill: #E8F5E9;
+}
+
+.titulo-formulario {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B5E20;
+}
+
+.titulo-seccion {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D32;
+}
+
+.button {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #1B5E20;
+}
+
+.button:pressed {
+    -fx-background-color: #144718;
+}
+
+.btn-secundario {
+    -fx-background-color: #546E7A;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #37474F;
+}
+
+
+.btn-peligro {
+    -fx-background-color: #C62828;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #8E0000;
+}
+
+.text-field, .combo-box, .text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CFD8DC;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8 5 8;
+}
+
+.text-field:focused, .combo-box:focused, .text-area:focused {
+    -fx-border-color: #2E7D32;
+    -fx-border-width: 1.5;
+}
+
+.text-field:disabled, .combo-box:disabled {
+    -fx-opacity: 0.55;
+    -fx-background-color: #ECEFF1;
+}
+
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CFD8DC;
+    -fx-border-radius: 4;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E8F5E9;
+    -fx-border-color: transparent transparent #A5D6A7 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #1B5E20;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #C8E6C9;
+    -fx-text-fill: #1B5E20;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1B5E20;
+}

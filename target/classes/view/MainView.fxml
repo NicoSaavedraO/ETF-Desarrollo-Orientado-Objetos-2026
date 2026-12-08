@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MainController">
+    <top>
+        <VBox spacing="4.0" style="-fx-background-color: #2E7D32;">
+            <padding>
+                <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
+            </padding>
+            <Label text="EcoPrint · Gestión de Órdenes de Impresión" textFill="WHITE">
+                <font>
+                    <Font name="System Bold" size="20.0"/>
+                </font>
+            </Label>
+            <Label text="Sistema de control de trabajos y clientes" textFill="#E8F5E9"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+            </padding>
+
+            <!-- Barra de búsqueda -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Label text="Buscar (Código o Cliente):">
+                    <font>
+                        <Font name="System Bold" size="12.0"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtBuscar" promptText="Ej: IMP-0001 o Camila Rojas" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#onLimpiarBusqueda"/>
+            </HBox>
+
+            <!-- Tabla principal -->
+            <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="110.0"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110.0"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200.0"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="210.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="120.0"/>
+                    <TableColumn fx:id="colValor" text="Valor Total ($)" prefWidth="110.0"/>
+                </columns>
+            </TableView>
+
+            <!-- Botonera de acciones -->
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                <Button text="+ Nueva Orden" onAction="#onNuevaOrden"/>
+                <Button text="Editar Seleccionada" onAction="#onEditarOrden"/>
+                <Button text="Avanzar Estado" onAction="#onAvanzarEstado"/>
+                <Button text="Eliminar" onAction="#onEliminarOrden"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
