@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="14.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.OrdenFormController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label fx:id="lblTituloForm" text="Registrar Orden de Impresión">
+        <font>
+            <Font name="System Bold" size="18.0"/>
+        </font>
+    </Label>
+
+    <Separator/>
+
+    <!-- Datos generales de la Orden -->
+    <GridPane hgap="10.0" vgap="10.0">
+        <Label text="Código Orden:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="IMP-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Trabajo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="250.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" promptText="Detalle del trabajo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad Copias (1-100):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCopias" promptText="1" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Datos del Cliente -->
+    <VBox spacing="8.0">
+        <CheckBox fx:id="chkNuevoCliente" text="Registrar un cliente nuevo en este momento"/>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <Label text="Cliente Existente:"/>
+            <ComboBox fx:id="cmbClientes" prefWidth="320.0"/>
+        </HBox>
+        <GridPane hgap="10.0" vgap="8.0">
+            <Label text="Código (CLI-0001):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCodCliente" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNomCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Correo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCorreoCliente" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Campos específicos por tipo de orden -->
+    <HBox spacing="20.0">
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Datos Documento">
+                <font>
+                    <Font name="System Bold" size="13.0"/>
+                </font>
+            </Label>
+            <Label text="Páginas (1-500):"/>
+            <TextField fx:id="txtPaginas" promptText="Ej: 10"/>
+            <Label text="Modalidad:"/>
+            <ComboBox fx:id="cmbModalidad" prefWidth="180.0"/>
+        </VBox>
+
+        <Separator orientation="VERTICAL"/>
+
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Datos Afiche">
+                <font>
+                    <Font name="System Bold" size="13.0"/>
+                </font>
+            </Label>
+            <Label text="Tamaño:"/>
+            <ComboBox fx:id="cmbTamano" prefWidth="180.0"/>
+            <Label text="Acabado:"/>
+            <ComboBox fx:id="cmbAcabado" prefWidth="180.0"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button text="Guardar Orden" onAction="#onGuardar"/>
+    </HBox>
+</VBox>

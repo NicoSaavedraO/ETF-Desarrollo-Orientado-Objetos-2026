@@ -7,8 +7,7 @@ import java.sql.SQLException;
 
 public final class ConexionDB {
 
-    private static final String URL="jdbc:mysql://localhost:3306/inventario_productos?useSSL=false&serverTimezone=America/Santiago";
-    private static final String USUARIO="alumno_java";
+    private static final String URL = "jdbc:mysql://localhost:3306/ecoprint_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true";    private static final String USUARIO="alumno_java";
     private static final String CLAVE="CambiarEstaClave2026!";
     private ConexionDB(){}
     /** Driver JDBC de Maven: DriverManager abre la conexión a MySQL. */
