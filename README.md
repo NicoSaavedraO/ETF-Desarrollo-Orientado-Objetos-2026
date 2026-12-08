@@ -18,6 +18,10 @@ El sistema se implementó con la estructura de **Modelo**, **Vista** y **Control
 * **Interfaz Estilizada (CSS):** Vistas FXML desacopladas de la lógica con hoja de estilos externa (`ecoprint.css`).
 
 ---
+## Nota
+Para conectarse debes reemplazar `tu_usuario_SQL` y `tu_contraseña_SQL`
+en `src/main/java/ConexionDB/ConexionDB.java`
+---
 
 ## Arquitectura del Proyecto
 

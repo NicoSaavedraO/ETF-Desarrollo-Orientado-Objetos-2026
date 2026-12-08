@@ -7,8 +7,9 @@ import java.sql.SQLException;
 
 public final class ConexionDB {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/ecoprint_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true";    private static final String USUARIO="alumno_java";
-    private static final String CLAVE="hola123";
+    private static final String URL = "jdbc:mysql://localhost:3306/ecoprint_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true";
+    private static final String USUARIO="tu_usuario_SQL";
+    private static final String CLAVE="tu_clave_sql";
     private ConexionDB(){}
 
     public static Connection abrir() throws PersistenciaException {
